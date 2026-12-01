@@ -63,6 +63,11 @@ import java.util.Map;
 public class JSONArray implements Iterable<Object> {
 
     /**
+     * The minimum initial capacity used when writing the array as a string.
+     */
+    private static final int STRING_BUILDER_INITIAL_SIZE = 16;
+
+    /**
      * The arrayList where the JSONArray's properties are kept.
      */
     private final ArrayList<Object> myArrayList;
@@ -1819,7 +1824,7 @@ public class JSONArray implements Iterable<Object> {
         // each value requires a comma, so multiply the count by 2
         // We don't want to oversize the initial capacity
         int initialSize = myArrayList.size() * 2;
-        Writer sw = new StringBuilderWriter(Math.max(initialSize, 16));
+        Writer sw = new StringBuilderWriter(Math.max(initialSize, STRING_BUILDER_INITIAL_SIZE));
         return this.write(sw, indentFactor, 0).toString();
     }
 
@@ -1912,12 +1917,12 @@ public class JSONArray implements Iterable<Object> {
      * @param i
      *            Index in array to be added
      */
-    private void writeArrayAttempt(Writer writer, int indentFactor, int indent, int i) {
+    private void writeArrayAttempt(Writer writer, int indentFactor, int indent, int index) {
         try {
-            JSONObject.writeValue(writer, this.myArrayList.get(i),
+            JSONObject.writeValue(writer, this.myArrayList.get(index),
                     indentFactor, indent);
         } catch (Exception e) {
-            throw new JSONException("Unable to write JSONArray value at index: " + i, e);
+            throw new JSONException("Unable to write JSONArray value at index: " + index, e);
         }
     }
 
